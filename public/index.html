@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Chat con GPT</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Mi Portafolio con ChatGPT</h1>
+  <input type="text" id="mensaje" placeholder="Escribe algo...">
+  <button onclick="enviarMensaje()">Enviar</button>
+  <p id="respuesta"></p>
+
+  <script>
+    async function enviarMensaje() {
+      const mensaje = document.getElementById("mensaje").value;
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: mensaje })
+      });
+      const data = await res.json();
+      document.getElementById("respuesta").innerText = data.reply;
+    }
+  </script>
+</body>
+</html>

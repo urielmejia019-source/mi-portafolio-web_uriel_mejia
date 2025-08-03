@@ -1,0 +1,12 @@
+# Dependencies
+/node_modules
+
+# Environment variables
+.env
+
+# Build files
+/build
+
+# Operating System files
+.DS_Store
+Thumbs.db
