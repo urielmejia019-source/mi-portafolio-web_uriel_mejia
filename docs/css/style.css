@@ -154,6 +154,15 @@
     color: #2980b9;
     flex-shrink: 0;
   }
+
+  .thumbnail {
+    width: 80px; /* Adjust size as needed */
+    height: 60px; /* Adjust size as needed */
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+    margin-right: 12px;
+  }
   .thumbnail {
     max-width: 120px;
     max-height: 90px;
