@@ -13,17 +13,17 @@ const PORT = 3000;
 
 app.use(express.json());
 
-// Serve static files for the portfolio from the 'portafolio_web' directory
-app.use(express.static(path.join(__dirname, 'portafolio_web')));
+// Servir archivos estáticos desde el directorio 'public'
+app.use(express.static(path.join(__dirname, 'public')));
 
-// API endpoint to get the list of projects
+// Endpoint de la API para obtener la lista de proyectos
 app.get('/api/projects', (req, res) => {
-  const projectsPath = path.join(__dirname, 'portafolio_web', 'proyectos');
+  const projectsPath = path.join(__dirname, 'public', 'proyectos');
 
   fs.readdir(projectsPath, { withFileTypes: true }, (err, dirents) => {
     if (err) {
-      console.error('Error reading projects directory:', err);
-      return res.status(500).json({ error: 'Error reading projects directory' });
+      console.error('Error al leer el directorio de proyectos:', err);
+      return res.status(500).json({ error: 'Error al leer el directorio de proyectos' });
     }
 
     const projects = dirents.map(dirent => {
@@ -42,7 +42,7 @@ app.get('/api/projects', (req, res) => {
             files: files
           };
         } catch (e) {
-          console.error(`Could not read directory: ${projectPath}`, e);
+          console.error(`No se pudo leer el directorio: ${projectPath}`, e);
           return { name: dirent.name, type: 'folder', files: [] };
         }
       } else {
@@ -57,7 +57,7 @@ app.get('/api/projects', (req, res) => {
   });
 });
 
-// The existing chatbot API - keeping it for compatibility
+// API de chatbot existente - se mantiene por compatibilidad
 app.post('/api/chat', async (req, res) => {
   const userMessage = req.body.message;
 
@@ -76,19 +76,19 @@ app.post('/api/chat', async (req, res) => {
 
     if (!response.ok) {
       const errorBody = await response.text();
-      console.error('OpenAI API error:', response.status, errorBody);
-      throw new Error(`OpenAI API error: ${response.statusText}`);
+      console.error('Error de la API de OpenAI:', response.status, errorBody);
+      throw new Error(`Error de la API de OpenAI: ${response.statusText}`);
     }
 
     const data = await response.json();
     if (data.choices && data.choices.length > 0 && data.choices[0].message) {
       res.json({ reply: data.choices[0].message.content });
     } else {
-      res.json({ reply: "No response from AI." });
+      res.json({ reply: "No se recibió respuesta de la IA." });
     }
   } catch (error) {
-    console.error('Error calling OpenAI API:', error);
-    res.status(500).json({ error: 'Failed to get response from AI' });
+    console.error('Error al llamar a la API de OpenAI:', error);
+    res.status(500).json({ error: 'No se pudo obtener respuesta de la IA' });
   }
 });
 

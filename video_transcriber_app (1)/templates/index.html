@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Transcriptor Pro - Mecánica Pro Elite</title>
+</head>
+<body>
+    <h1>Sube tu video (máx 15 minutos)</h1>
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="video" accept="video/*" required>
+        <button type="submit">Procesar</button>
+    </form>
+
+    {% if transcript %}
+        <h2>Transcripción:</h2>
+        <textarea rows="10" cols="80">{{ transcript }}</textarea>
+        <br>
+        <a href="/download/transcript.txt">📄 Descargar texto</a><br>
+        <a href="/download/{{ audio_file }}">🔊 Descargar audio MP3</a>
+    {% endif %}
+</body>
+</html>

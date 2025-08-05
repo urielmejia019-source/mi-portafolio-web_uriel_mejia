@@ -1,0 +1,6 @@
+Se han descartado automáticamente los siguientes mensajes al abrir este archivo
+
+Archivo	Mensaje	Respuesta	
+Ejercicio práctico # 28 - Ejercicio brazo robótico	No se especificaron las plantillas predeterminadas de pieza/dibujo. Defínalas para continuar con el recorrido.	Aceptar
+Ejercicio práctico # 28 - Ejercicio brazo robótico	No se especificaron las plantillas predeterminadas de pieza/dibujo. Defínalas para continuar con el recorrido.	Aceptar
+
